@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tiket - Telkom Akses PKL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-nav text-white p-3 shadow-sm sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0 fw-bold animate-slide-in"><i class="fas fa-network-wired me-2"></i> TELKOM AKSES | TICKET SYSTEM</h1>
+            <nav>
+                <a href="input_tiket.html" class="text-white text-decoration-none me-3 hover-scale"><i class="fas fa-plus-circle me-1"></i> Open Tiket Baru</a>
+                <a href="data_tiket.html" class="text-white text-decoration-none hover-scale fw-bold"><i class="fas fa-database me-1"></i> Dashboard Tiket</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                
+                <h2 class="text-center mb-4 animate-slide-in">Dashboard Status Tiket</h2>
+                
+                <div class="row mb-4 animate-slide-in">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-dark text-white text-center shadow h-100 card-status-info">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">TOTAL SELURUH TIKET</h6>
+                                <p class="card-text fs-2 fw-bold" id="totalTiketCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow h-100 status-open-bg card-status-info">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">TIKET OPEN</h6>
+                                <p class="card-text fs-2 fw-bold text-open" id="countOpen">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow h-100 status-closed-bg card-status-info">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">TIKET CLOSED</h6>
+                                <p class="card-text fs-2 fw-bold text-closed" id="countClosed">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card shadow h-100 status-reopen-bg card-status-info">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">TIKET REOPEN</h6>
+                                <p class="card-text fs-2 fw-bold text-reopen" id="countReopen">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar mb-4 animate-slide-in">
+                    <h5><i class="fas fa-search me-2 text-primary"></i> Pencarian Cepat</h5>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Cari Nomor Tiket atau Jenis Gangguan...">
+                </div>
+
+                <div class="card shadow-lg border-0 animate-slide-in">
+                    <div class="card-body p-4 table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nomor Tiket</th>
+                                    <th>Jenis Gangguan</th>
+                                    <th>Tanggal Open</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tiketTableBody">
+                                <tr><td colspan="6" class="text-center text-muted"><i class="fas fa-spinner fa-spin me-2"></i> Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    
+    <div class="modal fade" id="closeModal" tabindex="-1" aria-labelledby="closeModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-md">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="closeModalLabel"><i class="fas fa-clipboard-check me-2"></i> Tutup Tiket: <span id="modalCloseTicketNumber"></span></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="formCloseTicket">
+            <div class="modal-body">
+                <input type="hidden" id="closeTicketId" name="id">
+                <input type="hidden" id="closeTicketNumber" name="nomorTiket">
+                
+                <div class="stepper">
+                    <div class="stepper-item active" id="closeStep1Nav">
+                        <div class="stepper-icon">1</div>
+                        <div class="stepper-title">Tindak Lanjut</div>
+                    </div>
+                    <div class="stepper-item" id="closeStep2Nav">
+                        <div class="stepper-icon">2</div>
+                        <div class="stepper-title">Dokumentasi</div>
+                    </div>
+                </div>
+
+                <div class="close-step-content" id="closeStep1">
+                    <h5 class="mb-3 text-primary">1. Keterangan Penutupan</h5>
+                    <div class="mb-3 form-floating">
+                        <textarea class="form-control" id="keteranganClose" name="keterangan" placeholder="Detail Pekerjaan" style="height: 120px" required></textarea>
+                        <label for="keteranganClose"><i class="fas fa-file-alt me-2"></i> Detail Tindak Lanjut</label>
+                    </div>
+                    <button type="button" class="btn btn-primary float-end" onclick="nextCloseStep(2)">Lanjut <i class="fas fa-arrow-right ms-1"></i></button>
+                </div>
+
+                <div class="close-step-content d-none" id="closeStep2">
+                    <h5 class="mb-3 text-primary">2. Dokumentasi Foto</h5>
+                    <div class="mb-3">
+                        <label for="dokumentasiClose" class="form-label text-muted"><i class="fas fa-camera me-2"></i> Upload Foto (Maks. 3)</label>
+                        <input class="form-control" type="file" id="dokumentasiClose" name="dokumentasi[]" accept="image/jpeg, image/png" multiple required>
+                        <div class="form-text">Wajib: Foto Sebelum, Proses, dan Sesudah (Hanya JPG/PNG).</div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="prevCloseStep(1)"><i class="fas fa-arrow-left me-1"></i> Kembali</button>
+                    <button type="submit" class="btn btn-primary float-end" id="btnSubmitClose">
+                        <span id="spinnerClose" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                        Tutup Tiket
+                    </button>
+                </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="detailModalLabel"><i class="fas fa-info-circle me-1"></i> Detail Tiket <span id="modalTicketNumber"></span></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p><strong><i class="fas fa-ticket-alt me-2"></i> Status:</strong> <span id="modalStatus" class="badge status-open"></span></p>
+            <p><strong><i class="fas fa-calendar-alt me-2"></i> Tanggal Open:</strong> <span id="modalOpenDate"></span></p>
+            <p><strong><i class="fas fa-calendar-check me-2"></i> Tanggal Close:</strong> <span id="modalCloseDate"></span></p>
+            
+            <p><strong><i class="fas fa-file-alt me-2"></i> Keterangan:</strong> <span id="modalKeterangan" style="white-space: pre-wrap;"></span></p>
+            <hr>
+            <h6><i class="fas fa-camera me-2"></i> Dokumentasi Foto:</h6>
+            <div id="modalDokumentasi" class="row"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <footer class="bg-light text-center text-lg-start mt-5 border-top">
+        <div class="text-center p-3 text-muted">
+            &copy; 2025 PKL PT. Telkom Akses - Close Ticket System
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

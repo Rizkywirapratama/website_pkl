@@ -1,0 +1,155 @@
+/* style.css - UI/UX FINAL & PROFESIONAL */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+body {
+    font-family: 'Roboto', 'Montserrat', sans-serif; 
+    background-color: #f5f7fa; /* Lightest gray for clean canvas */
+    color: #343a3a; 
+    padding-bottom: 50px;
+}
+
+/* WARNA & KONSTANTA */
+:root {
+    --ta-red: #E30613;      
+    --ta-dark: #212529;     
+    --ta-light-red: #fef0f1; 
+    --ta-shadow: rgba(0, 0, 0, 0.08); /* Soft shadow */
+    --ta-shadow-hover: rgba(0, 0, 0, 0.15); 
+    --ta-border-color: #e0e6ed; /* Light border for separation */
+}
+
+.bg-primary { background-color: var(--ta-red) !important; }
+.text-primary { color: var(--ta-red) !important; }
+
+/* HEADER & NAVIGASI */
+.header-nav { 
+    background-color: var(--ta-dark) !important;
+    border-bottom: 4px solid var(--ta-red); /* Stronger red line */
+}
+.header-nav .h4 { font-weight: 700; }
+.hover-scale { 
+    transition: color 0.3s ease, transform 0.3s ease-in-out; 
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.hover-scale:hover { 
+    color: #ffeb3b !important; /* Highlight kuning */
+    transform: scale(1.05); 
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* KONTEN UTAMA & KARTU */
+.card {
+    border-radius: 12px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--ta-border-color); /* Light border */
+    box-shadow: 0 4px 12px var(--ta-shadow); /* Clean initial shadow */
+}
+.card:hover { 
+    transform: translateY(-2px); /* Subtle lift */
+    box-shadow: 0 6px 18px var(--ta-shadow-hover);
+}
+.card-header { 
+    border-radius: 12px 12px 0 0 !important; 
+    font-weight: 600;
+}
+.card-header.bg-dark { 
+    background-color: var(--ta-dark) !important; 
+    border-bottom: 3px solid var(--ta-red);
+}
+
+/* ANIMASI & TOMBOL */
+.animate-slide-in { animation: slideIn 0.8s ease-out; }
+@keyframes slideIn { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.btn { 
+    transition: all 0.25s ease-in-out; 
+    border-radius: 8px;
+    font-weight: 500;
+}
+.btn-primary { 
+    font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus {
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 10px rgba(227, 6, 19, 0.3); 
+}
+
+/* CARD STATUS VISUALISASI (Dashboard) */
+.card-status-info { 
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+.card-status-info:hover {
+    transform: scale(1.01);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.card-status-info .card-title { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;}
+
+.status-open-bg { background-color: #fffde7; border-left: 5px solid #ffc107; }
+.status-closed-bg { background-color: #e6ffec; border-left: 5px solid #28a745; }
+.status-reopen-bg { background-color: #fff0f5; border-left: 5px solid var(--ta-red); }
+
+.text-open { color: #ffc107 !important; }
+.text-closed { color: #28a745 !important; }
+.text-reopen { color: var(--ta-red) !important; }
+
+/* BADGE STATUS */
+.badge-status {
+    padding: 0.6em 1em; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    border-radius: 50px; /* Pill shape */
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+
+/* TABEL */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: #f9f9f9; 
+}
+.table-hover tbody tr { 
+    transition: background-color 0.2s ease, box-shadow 0.2s ease; 
+}
+.table-hover tbody tr:hover { 
+    background-color: #f0f2f5 !important; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.table thead th { 
+    background-color: var(--ta-dark) !important; 
+    color: white; 
+    border-bottom: 2px solid var(--ta-red);
+}
+
+/* STEPPER MODAL */
+.stepper-icon {
+    border-width: 3px;
+}
+.stepper-item.active .stepper-icon {
+    animation: pulse 1.2s infinite; 
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(227, 6, 19, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0); }
+}
+
+/* INPUT FLOATING */
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-control-plaintext ~ label,
+.form-floating > .form-select ~ label {
+    opacity: 0.8; 
+}
+.form-control, .form-select {
+    border-radius: 8px; 
+    border-color: var(--ta-border-color);
+}
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(227, 6, 19, 0.15); 
+}
+.modal-body img {
+    cursor: zoom-in;
+    transition: transform 0.2s ease-in-out;
+}
